@@ -1,0 +1,60 @@
+import requests
+
+# آدرس API با محدوده جغرافیایی و زمان
+url = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+
+params = {
+    "format": "geojson",
+    "starttime": "2023-01-01",   # شروع زمان
+    "endtime": "2025-10-03",     # پایان زمان
+    "minlatitude": 25,
+    "maxlatitude": 41,
+    "minlongitude": 35,
+    "maxlongitude": 62,
+    "minmagnitude": 4            # حداقل بزرگی
+}
+
+response = requests.get(url, params=params)
+data = response.json()
+
+# تعداد زلزله‌ها
+print("تعداد زلزله‌ها:", data["metadata"]["count"])
+
+# لیست زلزله‌ها
+for feature in data["features"]:
+    props = feature["properties"]
+    place = props["place"]
+    mag = props["mag"]
+    time = props["time"]  # به صورت timestamp (ms)
+    url_event = props["url"]
+    print(f"📍 {place} | M{mag} | {url_event}")
+import requests
+
+# آدرس API با محدوده جغرافیایی و زمان
+url = "https://earthquake.usgs.gov/fdsnws/event/1/query"
+
+params = {
+    "format": "geojson",
+    "starttime": "2023-01-01",   # شروع زمان
+    "endtime": "2025-10-03",     # پایان زمان
+    "minlatitude": 25,
+    "maxlatitude": 41,
+    "minlongitude": 35,
+    "maxlongitude": 62,
+    "minmagnitude": 4            # حداقل بزرگی
+}
+
+response = requests.get(url, params=params)
+data = response.json()
+
+# تعداد زلزله‌ها
+print("تعداد زلزله‌ها:", data["metadata"]["count"])
+
+# لیست زلزله‌ها
+for feature in data["features"]:
+    props = feature["properties"]
+    place = props["place"]
+    mag = props["mag"]
+    time = props["time"]  # به صورت timestamp (ms)
+    url_event = props["url"]
+    print(f"📍 {place} | M{mag} | {url_event}")
